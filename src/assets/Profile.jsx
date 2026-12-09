@@ -1,9 +1,8 @@
-function Profile() {
+function Profile({ name, role }) {
   return (
     <div>
-      <h1>Lucky Shah</h1>
-      <h1>Frontend Developer</h1>
-      <h1>Surat</h1>
+      <h1>{name}</h1>
+      <h1>{role}</h1>
     </div>
   );
 }

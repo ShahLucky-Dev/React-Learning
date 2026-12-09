@@ -3,14 +3,18 @@
 // <Profile />;
 // <Profile />;
 
+import Footer from "./assets/Footer";
 import Navbar from "./assets/Navbar";
 
 function App() {
   return (
-    <div>
-      <Navbar />
-      <h1>Welcome Lucky</h1>
-    </div>
+    <>
+      <div>
+        <Navbar />
+        <h1>Welcome Lucky</h1>
+      </div>
+      <Footer />
+    </>
   );
 }
 

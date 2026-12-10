@@ -1,68 +1,38 @@
-import { useState } from "react";
-
 /*function App() {
-  const [count, setCount] = useState(0);
-
-  return (
-    <div>
-      <h1>{count}</h1>
-      <button
-        onClick={() => {
-          setCount(count + 1);
-        }}
-      >
-        +
-      </button>
-      <button
-        onClick={() => {
-          setCount(count - 1);
-        }}
-      >
-        -
-      </button>
-      <button
-        onClick={() => {
-          setCount(0);
-        }}
-      >
-        Reset
-      </button>
-    </div>
-  );
-}
-
-export default App;*/
-
-/*import { useState } from "react";
-
-function App() {
-  const [name, setName] = useState("lucky");
-
-  return (
-    <div>
-      <h1>{name}</h1>
-      <button
-        onClick={() => {
-          setName("rahul");
-        }}
-      >
-        ChangeName
-      </button>
-    </div>
-  );
-}
-export default App;*/
-
-function App() {
-  const [count, setCount] = useState(0);
-
-  function increase() {
-    setCount(count + 3);
+  function greet(name) {
+    alert("hello " + name);
   }
   return (
     <div>
-      <h1>{count}</h1>
-      <button onClick={increase}>+</button>
+      <button
+        onClick={() => {
+          greet("lucky");
+        }}
+      >
+        greet
+      </button>
+    </div>
+  );
+}
+
+export default App;
+*/
+
+import { useState } from "react";
+
+function App() {
+  const [name, setName] = useState("");
+
+  return (
+    <div>
+      <input
+        type="text"
+        name="name"
+        onChange={(e) => {
+          setName(e.target.value);
+        }}
+      />
+      <button onClick={() => alert(name)}>click</button>
     </div>
   );
 }

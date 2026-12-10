@@ -1,16 +1,18 @@
+import { useState } from "react";
+
 /*function App() {
-  function greet(name) {
-    alert("hello " + name);
-  }
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   return (
     <div>
       <button
         onClick={() => {
-          greet("lucky");
+          setIsLoggedIn(true);
         }}
       >
-        greet
+        click
       </button>
+      {isLoggedIn ? <h1>Welcome Lucky </h1> : <h1>Please Login </h1>}
     </div>
   );
 }
@@ -18,21 +20,19 @@
 export default App;
 */
 
-import { useState } from "react";
-
 function App() {
-  const [name, setName] = useState("");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   return (
     <div>
-      <input
-        type="text"
-        name="name"
-        onChange={(e) => {
-          setName(e.target.value);
+      <button
+        onClick={() => {
+          setIsLoggedIn(true);
         }}
-      />
-      <button onClick={() => alert(name)}>click</button>
+      >
+        login
+      </button>
+      {isLoggedIn && <h1>Welcome Bhai Sahabbbb</h1>}
     </div>
   );
 }

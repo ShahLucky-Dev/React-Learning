@@ -1,32 +1,68 @@
-// import Profile from "./assets/Profile";
+import { useState } from "react";
 
-// <Profile />;
-// <Profile />;
+/*function App() {
+  const [count, setCount] = useState(0);
 
-/*import Footer from "./assets/Footer";
-import Navbar from "./assets/Navbar";
-import Profile from "./assets/Profile";
-
-function App() {
   return (
-    <>
-      <Profile name="Lucky" role="Frontend" />
-      <Profile name="rahul" role="backend" />
-      <Profile name="priya" role="Ui Designer" />
-    </>
+    <div>
+      <h1>{count}</h1>
+      <button
+        onClick={() => {
+          setCount(count + 1);
+        }}
+      >
+        +
+      </button>
+      <button
+        onClick={() => {
+          setCount(count - 1);
+        }}
+      >
+        -
+      </button>
+      <button
+        onClick={() => {
+          setCount(0);
+        }}
+      >
+        Reset
+      </button>
+    </div>
   );
 }
 
 export default App;*/
 
-import ProductCard from "./assets/ProductCard";
+/*import { useState } from "react";
 
 function App() {
+  const [name, setName] = useState("lucky");
+
   return (
     <div>
-      <ProductCard name="laptop" price={50000} category="electronics" />
-      <ProductCard name="shoes" price={2000} category="fashion" />
-      <ProductCard name="mouse" price={500} category="accessories" />
+      <h1>{name}</h1>
+      <button
+        onClick={() => {
+          setName("rahul");
+        }}
+      >
+        ChangeName
+      </button>
+    </div>
+  );
+}
+export default App;*/
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  function increase() {
+    setCount(count + 3);
+  }
+  return (
+    <div>
+      <h1>{count}</h1>
+      <button onClick={increase}>+</button>
     </div>
   );
 }

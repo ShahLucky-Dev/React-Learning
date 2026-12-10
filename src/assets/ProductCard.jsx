@@ -1,10 +1,9 @@
-function ProductCard({ name, price, category }) {
+function ProductCard({ name, price }) {
   return (
-    <>
+    <div>
       <h1>{name}</h1>
       <h1>{price}</h1>
-      <h1>{category}</h1>
-    </>
+    </div>
   );
 }
 

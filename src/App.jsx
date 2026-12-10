@@ -1,40 +1,54 @@
-import { useState } from "react";
+/*function App() {
+  const skills = ["html", "css", "js", "react"];
+
+  return (
+    <div>
+      {skills.map((skill) => {
+        return <h1>{skill}</h1>;
+      })}
+    </div>
+  );
+}*/
 
 /*function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const products = [
+    { id: 1, name: "laptop", price: 50000 },
+    { id: 2, name: "mobile", price: 25000 },
+    { id: 3, name: "mouse", price: 500 },
+  ];
 
   return (
     <div>
-      <button
-        onClick={() => {
-          setIsLoggedIn(true);
-        }}
-      >
-        click
-      </button>
-      {isLoggedIn ? <h1>Welcome Lucky </h1> : <h1>Please Login </h1>}
+      {products.map((product, index) => {
+        return (
+          <h1 key={product.id}>
+            {product.name} - {product.price}
+          </h1>
+        );
+      })}
     </div>
   );
 }
+export default App;*/
 
-export default App;
-*/
+import ProductCard from "./assets/ProductCard";
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-
+  const products = [
+    { id: 1, name: "laptop", price: 50000 },
+    { id: 2, name: "mobile", price: 25000 },
+    { id: 3, name: "mouse", price: 500 },
+  ];
   return (
     <div>
-      <button
-        onClick={() => {
-          setIsLoggedIn(true);
-        }}
-      >
-        login
-      </button>
-      {isLoggedIn && <h1>Welcome Bhai Sahabbbb</h1>}
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          name={product.name}
+          price={product.price}
+        />
+      ))}
     </div>
   );
 }
-
 export default App;

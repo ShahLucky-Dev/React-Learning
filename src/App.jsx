@@ -1,36 +1,42 @@
 import { useState } from "react";
-
 function App() {
-  const [name, setName] = useState(["radha", "krishna", "lucky"]);
-  function addName() {
-    setName([...name, "vrindavan"]);
+  const [sakha, setSakha] = useState({
+    name: "krishna",
+    city: "vrindavan",
+    role: "murlidhar",
+  });
+
+  function changeCity() {
+    setSakha({
+      ...sakha,
+      city: "Govardhan",
+    });
   }
-  function removeName(naam) {
-    setName(name.filter((item) => item !== naam));
+
+  function changeRole() {
+    setSakha({
+      ...sakha,
+      role: "giridhari",
+    });
   }
   return (
     <div>
-      {name.map((naam) => {
-        return (
-          <div>
-            <h1>{naam}</h1>
-            <button
-              onClick={() => {
-                removeName(naam);
-              }}
-            >
-              Delete
-            </button>
-          </div>
-        );
-      })}
-
+      <h1>{sakha.name}</h1>
+      <h1>{sakha.city}</h1>
+      <h1>{sakha.role}</h1>
       <button
         onClick={() => {
-          addName();
+          changeCity();
         }}
       >
-        add
+        changeCity
+      </button>
+      <button
+        onClick={() => {
+          changeRole();
+        }}
+      >
+        changeRole
       </button>
     </div>
   );

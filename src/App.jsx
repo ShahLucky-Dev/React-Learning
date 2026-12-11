@@ -1,43 +1,37 @@
 import { useState } from "react";
+
 function App() {
-  const [sakha, setSakha] = useState({
-    name: "krishna",
-    city: "vrindavan",
-    role: "murlidhar",
-  });
-
-  function changeCity() {
-    setSakha({
-      ...sakha,
-      city: "Govardhan",
-    });
-  }
-
-  function changeRole() {
-    setSakha({
-      ...sakha,
-      role: "giridhari",
-    });
+  const [place, setPlace] = useState([]);
+  const [input, setInput] = useState("");
+  function addPlace() {
+    if (input === "") {
+      alert("enter value");
+      return;
+    }
+    setPlace([...place, input]);
+    setInput("");
   }
   return (
     <div>
-      <h1>{sakha.name}</h1>
-      <h1>{sakha.city}</h1>
-      <h1>{sakha.role}</h1>
-      <button
-        onClick={() => {
-          changeCity();
-        }}
-      >
-        changeCity
-      </button>
-      <button
-        onClick={() => {
-          changeRole();
-        }}
-      >
-        changeRole
-      </button>
+      <input
+        type="text"
+        value={input}
+        placeholder="Write braj fav places"
+        onChange={(e) => setInput(e.target.value)}
+      />
+      <button onClick={addPlace}>Add</button>
+      {place.map((jagah, index) => {
+        return (
+          <div key={index}>
+            <h3>{jagah}</h3>
+            <button
+              onClick={() => setPlace(place.filter((item) => item !== jagah))}
+            >
+              Delete
+            </button>
+          </div>
+        );
+      })}
     </div>
   );
 }

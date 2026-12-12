@@ -1,34 +1,42 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function App() {
-  const [place, setPlace] = useState([]);
-  const [input, setInput] = useState("");
-  function addPlace() {
-    if (input === "") {
-      alert("enter value");
-      return;
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function getUsers() {
+      try {
+        const response = await fetch(
+          "https://jsonplaceholder.typicode.com/users",
+        );
+        if (!response.ok) {
+          throw new Error("Api request Fail");
+        }
+        const data = await response.json();
+        setUsers(data);
+      } catch (error) {
+        setError("Failed to fetch user");
+      } finally {
+        setLoading(false);
+      }
     }
-    setPlace([...place, input]);
-    setInput("");
+    getUsers();
+  }, []);
+  if (loading === true) {
+    return <h2>Loading...</h2>;
+  }
+  if (error) {
+    return <h2>{error}</h2>;
   }
   return (
     <div>
-      <input
-        type="text"
-        value={input}
-        placeholder="Write braj fav places"
-        onChange={(e) => setInput(e.target.value)}
-      />
-      <button onClick={addPlace}>Add</button>
-      {place.map((jagah, index) => {
+      {users.map((user, id) => {
         return (
-          <div key={index}>
-            <h3>{jagah}</h3>
-            <button
-              onClick={() => setPlace(place.filter((item) => item !== jagah))}
-            >
-              Delete
-            </button>
+          <div key={user.id}>
+            <h2>{user.name}</h2>
+            <h2>{user.email}</h2>
           </div>
         );
       })}
